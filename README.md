@@ -29,66 +29,7 @@ graph TD
 	B --> C[Watch Faces]
 	B --> D[SettingsBar]
 	A --> E[API Routes]
-	E --> F[/api/time]
-	E --> G[/api/weather]
-	F --> H[src/lib/time.ts]
-	G --> I[src/lib/weather.ts]
-```
-
-## Quickstart
-
-1. Install dependencies:
-
-```bash
-npm install
-```
-
-2. Add environment variables (optional for weather):
-
-Create a `.env.local` file at the project root with:
-
-```
-OPENWEATHERMAP_API_KEY=your_api_key_here
-```
-
-3. Run dev server:
-
-```bash
-npm run dev
-```
-
-Visit `http://localhost:3000`.
-
-## API Documentation
-
-- GET `/api/time`
-	- Response: `{ server: { iso, epoch, timezone, locale }, geo: { ip, city, region, country, latitude, longitude, timezone } | null }`
-	- Uses `src/lib/time.ts#getGeoFromIP` which attempts `https://ipapi.co/:ip/json/` to resolve geolocation. In restricted environments it may return `null`.
-
-- GET `/api/weather?lat={lat}&lon={lon}`
-	- Parameters: `lat` and `lon` (required)
-	- Response: `{ data: <openweather-like payload> }` or `{ error: '...' }`
-	- If `OPENWEATHERMAP_API_KEY` is not set the endpoint returns a mocked minimal forecast payload for development.
-
-## Environment variables
-
-- `OPENWEATHERMAP_API_KEY` — Optional. If provided, `/api/weather` will fetch live data from OpenWeatherMap OneCall API.
-
-## Extending & Notes
-
-- Night Mode currently applies a red-tinted visual filter and color overlay for OLED-like effect. You can refine the color mapping in `src/styles/globals.css`.
-- The weather integration is minimal; the calendar component can be extended to show hourly/daily forecasts.
-- The time API uses `ipapi.co` for simple IP -> location mapping. Replace with a paid geolocation service for production-grade accuracy and rate limits.
-
-## Contributing
-
-1. Fork the repository and create a feature branch.
-2. Implement your changes, add tests where appropriate.
-3. Open a pull request describing the change and rationale.
-
-Please keep changes focused and maintain TypeScript strictness.
-
-## License
-
-MIT-style (add your preferred license file).
-# standby-clock
+	E --> F["/api/time"]
+	E --> G["/api/weather"]
+	F --> H["src/lib/time.ts"]
+	G --> I["src/lib/weather.ts"]
